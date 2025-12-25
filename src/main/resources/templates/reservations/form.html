@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>予約画面</title>
+</head>
+<body>
+	<form action="/reservations" method="post" th:object="${reservation}" onsubmit="return validateForm()">
+	       	
+		名前：<input type="text" 
+			th:field="*{name}"
+	       	required
+	       	oninvalid="this.setCustomValidity('名前は必須です')"
+	       	oninput="this.setCustomValidity('')" /><br>
+			<!-- サーバーでのバリテーションチェック　-->
+			<div th:if="${#fields.hasErrors('name')}"
+			     th:errors="*{name}"
+			     style="color:red">
+     		</div>
+     		
+	    連絡先：<input type="text"
+	    	th:field="*{tel}" 
+	       	required
+	       	oninvalid="this.setCustomValidity('連絡先は必須です')"
+	       	oninput="this.setCustomValidity('')" /><br>
+			<div th:if="${#fields.hasErrors('tel')}"
+			     th:errors="*{tel}"
+			     style="color:red">
+     		</div>
+	       	
+	    予約日時：<input type="datetime-local" 
+	    	th:field="*{reserveDateTime}" 
+	        required
+	        oninvalid="this.setCustomValidity('日時は必須です')"
+	        oninput="this.setCustomValidity('')" /><br>
+	        <div th:if="${#fields.hasErrors('reserveDateTime')}"
+			     th:errors="*{reserveDateTime}"
+			     style="color:red">
+     		</div>
+	       	
+	    <!--
+	    日付：<input type="date" 
+	    	th:field="*{reserveDate}" 
+	        required
+	        oninvalid="this.setCustomValidity('日付は必須です')"
+	        oninput="this.setCustomValidity('')" /><br>
+	        
+	    時間：<input type="time" 
+	    	th:field="*{reserveTime}" 
+	        required
+	        oninvalid="this.setCustomValidity('時間は必須です')"
+	        oninput="this.setCustomValidity('')" /><br>
+	    -->
+	    <button type="submit">予約する</button>
+	</form>
+
+</body>
+</html>

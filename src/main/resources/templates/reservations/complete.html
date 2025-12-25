@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>予約完了画面</title>
+</head>
+<body>
+	予約完了しました。<br><br>
+	【予約内容】<br>
+
+	名前：<span th:text="${reservation.name}">山田太郎</span><br>
+	連絡先：<span th:text="${reservation.tel}">000-0000-0000</span><br>
+	日時：<span th:text="${#temporals.format(reservation.reserveDateTime, 'yyyy/MM/dd HH:mm')}">2025/01/01 10:00</span><br>
+	<!--
+	日付：<span th:text="${reservation.reserveDate}">2025-01-01</span><br>
+	時間：<span th:text="${reservation.reserveTime}">10:00</span><br><br>
+	-->
+
+	<!--
+	<ul>
+        <li>お名前：<span th:text="${reservation.name}">山田太郎</span></li>
+        <li>連絡先：<span th:text="${reservation.tel}">000-0000-0000</span></li>
+        <li>日付：<span th:text="${reservation.reserveDate}">2025-01-01</span></li>
+        <li>時間：<span th:text="${reservation.reserveTime}">10:00</span></li>
+    </ul>
+    -->
+	<a th:href="@{/reservations/new}">予約画面へ
+		
+
+</body>
+</html>

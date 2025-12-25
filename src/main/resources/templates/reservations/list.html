@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>予約一覧</title>
+</head>
+<body>
+	<table>
+	    <tr>
+	        <th>ID</th><th>名前</th><th>日付</th><th>時間</th>
+	    </tr>
+	    <tr th:each="r : ${reservations}">
+	        <td th:text="${r.id}"></td>
+	        <td th:text="${r.name}"></td>
+	        <td th:text="${r.tel}"></td>
+	        <td th:text="${r.reserveDateTime}"></td>
+	        <!--
+	        <td th:text="${r.reserveDate}"></td>
+	        <td th:text="${r.reserveTime}"></td>
+	        -->
+	    </tr>
+	</table>
+</body>
+</html>
