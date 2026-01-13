@@ -5,7 +5,7 @@
 <title>予約画面</title>
 </head>
 <body>
-	<form action="/reservations" method="post" th:object="${reservation}" onsubmit="return validateForm()">
+	<form action="/reservations" method="post" th:object="${reservation}">
 	       	
 		名前：<input type="text" 
 			th:field="*{name}"

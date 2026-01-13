@@ -5,8 +5,11 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.demo.entity.Reservation;
 import com.example.demo.service.ReservationService;
@@ -43,6 +46,24 @@ public class ReservationController {
         model.addAttribute("reservation", saved);
         return "reservations/complete"; // 完了画面
     }
+    
+    //  キャンセル機能 
+    @PostMapping("/{id}/cancel")
+    public String cancel(@PathVariable Integer id,
+                         @RequestParam(required = false) String reason,
+                         RedirectAttributes ra) {
+    	
+    	System.out.println("=== cancel called: id=" + id + ", reason=" + reason);
+    	
+        try {
+            reservationService.cancel(id, reason);
+            ra.addFlashAttribute("message", "予約をキャンセルしました");
+        } catch (RuntimeException e) {
+        	System.out.println(e.getMessage());
+            ra.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/reservations";
+    }
 
     // 管理者向け一覧
     @GetMapping
@@ -52,4 +73,6 @@ public class ReservationController {
     	model.addAttribute("reservations", reservationService.findActiveReservations());
         return "reservations/list"; // 一覧画面
     }
+    
+    
 }

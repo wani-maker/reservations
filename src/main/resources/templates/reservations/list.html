@@ -6,19 +6,33 @@
 </head>
 <body>
 	<table>
-	    <tr>
-	        <th>ID</th><th>名前</th><th>日付</th><th>時間</th>
-	    </tr>
-	    <tr th:each="r : ${reservations}">
-	        <td th:text="${r.id}"></td>
-	        <td th:text="${r.name}"></td>
-	        <td th:text="${r.tel}"></td>
-	        <td th:text="${r.reserveDateTime}"></td>
-	        <!--
-	        <td th:text="${r.reserveDate}"></td>
-	        <td th:text="${r.reserveTime}"></td>
-	        -->
-	    </tr>
-	</table>
-</body>
+		<thead>
+		    <tr>
+		        <th>ID</th><th>名前</th><th>日付</th><th>時間</th>
+		    </tr>
+	    </thead>
+	    <tbody>
+		    <tr th:each="r : ${reservations}">
+		        <td th:text="${r.id}"></td>
+		        <td th:text="${r.name}"></td>
+		        <td th:text="${r.tel}"></td>
+		        <!--
+		        <td th:text="${r.reserveDateTime}"></td>
+		        -->
+		        <td th:text="${#temporals.format(r.reserveDateTime, 'yyyy/MM/dd HH:mm')}"></td>
+			  <td>
+			    <form th:if="${r.status.name() == 'ACTIVE'}"
+			          th:action="@{/reservations/{id}/cancel(id=${r.id})}"
+			          method="post">
+			      <input type="text" name="reason" placeholder="理由（任意）">
+			      <!--
+			      <button type="submit" onclick="return confirm('キャンセルしますか？')">キャンセル</button>
+			      -->
+			      <button type="submit">キャンセル</button>
+			    </form>
+			    <span th:if="${r.status.name() == 'CANCELED'}">キャンセル済み</span>
+			  </td>
+		    </tr>
+	    </tbody>
+	 </table>
 </html>

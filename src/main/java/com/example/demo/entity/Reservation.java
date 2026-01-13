@@ -54,12 +54,4 @@ public class Reservation {
 
     @Column(length = 255)
     private String cancelReason;
-	
-//    @NotNull(message = "日付を選択してください")
-//    @FutureOrPresent(message = "本日以降の日付を選択してください")
-//    private LocalDate reserveDate;
-//    @NotNull(message = "時間を選択してください")
-//    private LocalTime reserveTime;
-
-    // getter / setter
 }
